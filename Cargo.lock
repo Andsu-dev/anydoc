@@ -123,6 +123,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "anydoc-wasm"
+version = "0.1.0"
+dependencies = [
+ "anydoc",
+ "wasm-bindgen",
+]
+
+[[package]]
 name = "atoi_simd"
 version = "0.18.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"

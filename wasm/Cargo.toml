@@ -1,0 +1,21 @@
+[package]
+name = "anydoc-wasm"
+version = "0.1.0"
+edition = "2024"
+description = "WebAssembly bindings for anydoc — for runtimes without native addon support (Cloudflare Workers, Deno Deploy, browsers)"
+license = "MIT"
+repository = "https://github.com/firecrawl/anydoc"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+anydoc = { path = ".." }
+wasm-bindgen = "0.2"
+
+# Rust's wasm32 std emits bulk-memory ops (memory.copy/fill) by default since
+# 1.82; wasm-pack's vendored wasm-opt predates that and rejects them without
+# this flag.
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = ["-O", "--all-features"]
